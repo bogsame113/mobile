@@ -1,0 +1,26 @@
+# ASP.NET Core (.NET Framework)
+# Build and test ASP.NET Core projects targeting the full .NET Framework.
+# Add steps that publish symbols, save build artifacts, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/dotnet-core
+
+name: $(majorMinorVersion)+$(semanticVersion)
+
+trigger:
+- developer
+
+pr:
+  branches:
+    include:
+    - features/*
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  - group: veryfyd.ios
+  - template: variables.yml
+
+stages:
+  - template: ./template/android.yml
+
+  - template: ./template/ios.yml

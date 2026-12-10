@@ -1,0 +1,29 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "3LTFD224Y7.com.veryfyd.veryfyd",
+        "appIDs": [
+          "3LTFD224Y7.com.veryfyd.veryfyd"
+        ],
+        "paths": [
+          "/invite/*",
+          "/signup",
+          "/signup/"
+        ],
+        "components": [
+          {
+            "/": "/invite/*"
+          },
+          {
+            "/": "/signup"
+          },
+          {
+            "/": "/signup/"
+          }
+        ]
+      }
+    ]
+  }
+}

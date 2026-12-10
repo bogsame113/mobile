@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.veryfyd.veryfyd",
+      "sha256_cert_fingerprints": [
+        "87:F5:6E:93:A1:45:F9:BD:00:0F:C3:01:F5:89:9C:0D:0A:5B:F1:BC:31:6E:4A:D4:95:F1:6A:CE:C2:C9:8E:F6",
+        "82:51:16:1F:72:AC:3D:72:7B:53:D3:77:C4:14:08:93:15:90:9A:B1:42:A3:BB:B2:09:9C:43:B8:A0:96:B2:A3"
+      ]
+    }
+  }
+]

@@ -1,0 +1,32 @@
+variables:
+  ${{ if eq(variables['Build.SourceBranch'], 'refs/heads/main') }}:
+    majorMinorVersion: 1.1.0
+    apiBaseUrl: https://api.veryfyd.com
+    mediaCdnHost: blob.veryfyd.com
+    # counter(variables['majorMinorVersion'], 1000) was already created and incremented
+    # by earlier builds before this seed was added, so that seed is now permanently
+    # ignored (confirmed empirically on this pipeline: a counter's first-ever call
+    # returns the seed value itself, and the seed has no effect on later calls once
+    # the key already exists). Using a fresh, never-before-used key here so the seed
+    # actually takes effect, and keeping it independent of majorMinorVersion so a
+    # future version bump can't silently reset it below developer's counter again.
+    semanticVersion: $[counter('mainSemanticVersion', 1000)]
+  ${{ if or(eq(variables['Build.SourceBranch'], 'refs/heads/developer'), startsWith(variables['Build.SourceBranch'], 'refs/pull/')) }}:
+    majorMinorVersion: 1.2.0
+    apiBaseUrl: https://dev.veryfyd.com
+    mediaCdnHost: dev-blob.veryfyd.com
+    # counter(variables['majorMinorVersion'], ...) was already created and incremented
+    # to 200 by build 3635 before this seed was raised to 2000, so that seed would be
+    # silently ignored (same issue already fixed for main above). Using a fresh key so
+    # the seed actually takes effect, well above main's current ~1000+ versionCode —
+    # Google Play requires every track's versionCode to exceed the highest ever
+    # published across ALL tracks, not just this branch's own prior builds.
+    semanticVersion: $[counter('developerSemanticVersion', 2000)]
+
+  ${{ if startsWith(variables['Build.SourceBranch'], 'refs/heads/') }}:
+    branchName: $[ replace(replace(variables['Build.SourceBranch'], 'refs/heads/', ''), '/', '_') ]
+
+  ${{ if startsWith(variables['Build.SourceBranch'], 'refs/pull/') }}:
+    branchName: $[ replace(replace(variables['System.PullRequest.SourceBranch'], 'refs/heads/', ''), '/', '_') ]
+
+  versionTag: $(majorMinorVersion)+$(semanticVersion)
